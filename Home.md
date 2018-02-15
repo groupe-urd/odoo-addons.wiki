@@ -10,7 +10,7 @@ In order to enable Mailgun testmode, a MIME header must be added. The following 
                              headers.update(eval(mail.headers))
                          except Exception:
                              pass
-    +                headers['X-Mailgun-Variables'] = "{'o:testmode','true'}" #Add specific Mailgun MIME header for         test mode
+    +                headers['X-Mailgun-Drop-Message'] = 'yes' #Add specific Mailgun MIME header for test mode
      
                      # Writing on the mail object may fail (e.g. lock on user) which
                      # would trigger a rollback *after* actually sending the email.
